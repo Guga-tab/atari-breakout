@@ -1,7 +1,8 @@
 export default class Ball{
-    constructor(ctx, racket){        
+    constructor(ctx, racket, blocks){        
         this.ctx = ctx
         this.racket = racket
+        this.blocks = blocks
         this.color = "black"
         this.vel = 5
         this.isMoving = false
@@ -42,7 +43,7 @@ export default class Ball{
                 this.diry = 1
             }
 
-            //Collision
+            //Collision with racket
             if (
                 (this.y + this.height) >= (this.racket.y) &&
                 (
@@ -52,6 +53,17 @@ export default class Ball{
             )
             {
                 this.diry = -1
+            }
+            //Collision with blocks
+            if (
+                (this.y + this.height) >= (this.blocks.y) &&
+                (
+                    (this.x >= this.blocks.x) &&
+                    (this.x <= this.blocks.x + this.blocks.width)
+                )
+            )
+            {
+                this.blocks.destroy()
             }
         }
     }

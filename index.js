@@ -1,5 +1,6 @@
 import Racket from "./Racket.js";
 import Ball from "./Ball.js";
+import Blocks from "./Blocks.js";
 
 const canvas = document.getElementById("canvas")
 const ctx = canvas.getContext("2d")
@@ -16,7 +17,8 @@ const keyboard = {
 }
 
 const racket = new Racket(ctx, keyboard)
-const ball = new Ball(ctx, racket)
+const blocks = new Blocks(ctx)
+const ball = new Ball(ctx, racket, blocks)
 
 window.addEventListener("keydown", (event) =>{
     if(event.key == "ArrowLeft" || event.key == "a"){
@@ -44,9 +46,20 @@ window.addEventListener("keyup", (event) =>{
 })
 
 const game = () => {
+    let gap = 20
     ctx.clearRect(0, 0, canvas.width, canvas.height)
     racket.draw()
     ball.draw()
+    for (let i = 0; i < 5; i++) {
+        for (let j = 0; j < 7; j++) {
+            blocks.draw(
+                blocks.x + j * (blocks.width + gap),
+                blocks.y + i * (blocks.height + gap),
+                blocks.color[i]
+            );
+        }
+    }
+
     requestAnimationFrame(game)
 }
 
