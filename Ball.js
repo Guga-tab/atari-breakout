@@ -18,15 +18,17 @@ export default class Ball{
         this.isMoving = true
         //Sort a number between 0 and 10
         //// Decide whether to go left or right
-        this.dirx = (Math.random()*10 > 5 ? -1 : 1)
-        this.diry = -1
+        // this.dirx = (Math.random()*10 > 5 ? -1 : 1)
+        this.diry = 1
     }
 
     move(){
         if(this.isMoving){
+            // Ball move
             this.x += this.dirx * this.vel
             this.y += this.diry * this.vel
 
+            //Collision with canvas
             if(this.x >= this.ctx.canvas.width - this.width){
                 this.dirx = -1
             }
@@ -45,7 +47,7 @@ export default class Ball{
 
             //Collision with racket
             if (
-                (this.y + this.height) >= (this.racket.y) &&
+                (this.y + this.height) === (this.racket.y) &&
                 (
                     (this.x >= this.racket.x) &&
                     (this.x <= this.racket.x + this.racket.width)
@@ -53,18 +55,19 @@ export default class Ball{
             )
             {
                 this.diry = -1
+                this.dirx = ((this.x + (this.width/2)) - (this.racket.x + (this.racket.width/2)))/16
             }
-            //Collision with blocks
-            if (
-                (this.y + this.height) >= (this.blocks.y) &&
-                (
-                    (this.x >= this.blocks.x) &&
-                    (this.x <= this.blocks.x + this.blocks.width)
-                )
-            )
-            {
-                this.blocks.destroy()
-            }
+            // //Collision with blocks
+            // if (
+            //     (this.y + this.height) >= (this.blocks.y) &&
+            //     (
+            //         (this.x >= this.blocks.x) &&
+            //         (this.x <= this.blocks.x + this.blocks.width)
+            //     )
+            // )
+            // {
+            //     this.blocks.destroy()
+            // }
         }
     }
     
